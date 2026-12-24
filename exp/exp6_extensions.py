@@ -28,7 +28,8 @@ def uniform_arrival_check() -> pd.DataFrame:
             rows.append({
                 "lag_s": lag, "h_bps": h, "closed_form_bps": closed, "quadrature_bps": quadrature,
                 "quadrature_rel_error": quadrature / closed - 1,
-                "mc_bps": payoff.mean(), "mc_se_bps": se, "z_score": (payoff.mean() - closed) / se,
+                "mc_bps": payoff.mean(), "mc_se_bps": se,
+                "z_score": (payoff.mean() - closed) / se if se > 0 else np.nan,
                 "ratio_to_AS_at_u": closed / float(quote.adverse_selection(sigma, lag, h)),
             })
     return pd.DataFrame(rows)
