@@ -16,7 +16,7 @@ EXP1_MC_DRAWS = 20_000_000  # Gaussian draws per (asset, L, h) cell; not specifi
 EXP1_FD_STEP = 1e-5  # relative central-difference step, dimensionless; not specified in the paper
 EXP1_SMALL_LAGS = (0.05, 0.02, 0.01, 0.005, 0.002)  # L -> 0 path for Prop. 2(iii), s; not specified in the paper
 EXP1_SMALL_LAG_HALF_SPREAD = 1.0  # fixed h > 0 for the L -> 0 limit, bps; not specified in the paper
-EXP1_MILLS_POINTS = (2.0, 5.0, 10.0, 20.0, 30.0)  # z values for the asymptotic of Lemma 1, dimensionless
+EXP1_MILLS_POINTS = (2.0, 5.0, 10.0, 20.0, 30.0)  # z values for the asymptotic of Lemma 1, dimensionless; not specified in the paper
 
 # --- Experiment 2: local-time representation of a two-atom quote (Proposition 1(b), Step 10) ---
 EXP2_WINDOWS = 100_000  # independent Brownian windows; not specified in the paper
@@ -25,7 +25,9 @@ EXP2_REFINEMENT_STEPS = (100, 1_000)  # coarser grids of the convergence study, 
 EXP2_BANDWIDTH_STEPS = 1.0  # occupation band width in units of the step standard deviation; not specified in the paper
 EXP2_HALF_SPREADS = (0.0, 0.25, 0.5)  # h, bps; rows of Table 1
 EXP2_LAGS = (0.05, 0.213, 0.4, 2.0, 12.0)  # window lengths L, s; Table 1
-EXP2_CHUNK_WINDOWS = 500  # windows simulated at once (memory bound), count
+EXP2_CHUNK_WINDOWS = 500  # windows simulated at once (memory bound), count; not specified in the paper
+EXP2_PLOT_LAG = 0.4  # lag of the ETH window shown in the pathwise figure, s; Table 1
+EXP2_PLOT_HALF_SPREAD = 0.5  # h of the pathwise figure, bps; Table 1
 
 # --- Experiment 3: static ladder (Proposition 1(d)) ---
 EXP3_SIGMA = 1.0  # volatility of the simulated price, arbitrary units per sqrt(time); normalisation
@@ -35,7 +37,7 @@ EXP3_PATHS = 200  # independent Brownian paths; not specified in the paper
 EXP3_MESHES = (0.4, 0.2, 0.1, 0.05, 0.025, 0.0125)  # strike spacings delta, price units; not specified in the paper
 EXP3_SUPPORT = 1.0  # |x'(k)| = (3/4)(1 - k^2) on [-SUPPORT, SUPPORT], price units; test density, not specified in the paper
 EXP3_BANDWIDTH_STEPS = 1.0  # occupation band width in units of the step standard deviation; not specified in the paper
-EXP3_REFINEMENT_STEPS = (10_000, 100_000, 1_000_000)  # grids of the refinement study, steps (must divide the finest)
+EXP3_REFINEMENT_STEPS = (10_000, 100_000, 1_000_000)  # grids of the refinement study, steps (must divide the finest); not specified in the paper
 EXP3_REFINEMENT_PATHS = 50  # paths of the refinement study, count; not specified in the paper
 EXP3_QUOTE_HALF_SPREAD = 0.5  # h of the two-atom quote of Proposition 1(b), price units; not specified in the paper
 
@@ -44,9 +46,9 @@ TABLE4_BLOCKS = (0.213, 0.4, 2.0, 12.0)  # block lengths Delta, s; Table 4
 TABLE4_FEES_BPS = (1.0, 5.0, 30.0)  # fees gamma, bps; Table 4
 EXP4_CHAINS = 2_000  # independent mispricing chains simulated in parallel, count; not specified in the paper
 EXP4_BLOCKS_PER_CHAIN = 20_000  # measured blocks per chain, count; not specified in the paper
-EXP4_BURN_IN_BLOCKS = 10_000  # discarded initial blocks per chain (about 3 (g/s)^2 at most), count
-EXP4_CHUNK_BLOCKS = 500  # blocks generated at once per chain (memory bound), count
-EXP4_XI_GRID = (0.0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0)  # xi = s/g of the overshoot study (0 encodes g = 0)
+EXP4_BURN_IN_BLOCKS = 10_000  # discarded initial blocks per chain (about 3 (g/s)^2 at most), count; not specified in the paper
+EXP4_CHUNK_BLOCKS = 500  # blocks generated at once per chain (memory bound), count; not specified in the paper
+EXP4_XI_GRID = (0.0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0)  # xi = s/g of the overshoot study (0 encodes g = 0); not specified in the paper
 
 # --- Experiment 5: profit per unit of informed volume (Proposition 5, Table 3, Section 5.2) ---
 TABLE3_LAGS = (0.213, 0.4, 2.0, 12.0)  # Delta = L, s; Table 3
@@ -54,7 +56,7 @@ TABLE3_HALF_SPREADS = (0.0, 0.5, 1.0, 2.0)  # h, bps; Table 3
 SECTION52_HALF_SPREAD = 0.6  # h of the SOL comparison, bps; Section 5.2
 SECTION52_LAGS = (0.4, 0.213, 0.05)  # PropAMM lags of the SOL comparison, s; Section 5.2
 SECTION52_BLOCKS = (0.4, 0.213)  # CFMM block lengths of the SOL comparison, s; Section 5.2
-EXP5_ASYMPTOTIC_Z = (5.0, 10.0, 20.0, 40.0)  # z values for m(L,h) ~ a^2/h, dimensionless
+EXP5_ASYMPTOTIC_Z = (5.0, 10.0, 20.0, 40.0)  # z values for m(L,h) ~ a^2/h, dimensionless; not specified in the paper
 EXP5_MC_DRAWS = 10_000_000  # Gaussian draws of the conditional-mean check; not specified in the paper
 
 # --- Experiment 6: uniform arrival, estimation error, zero-profit spread (Cor. 1, Remarks 2-3, Sec. 5.3) ---
@@ -65,10 +67,10 @@ EXP6_UNIFORM_HALF_SPREADS = (0.0, 0.25, 0.5, 1.0)  # h of the Corollary 1 check,
 EXP6_MC_DRAWS = 10_000_000  # Monte Carlo draws per cell; not specified in the paper
 EXP6_TAUS = (0.0, 0.1, 0.25, 0.5)  # estimation-error standard deviations tau, bps; not specified in the paper
 EXP6_TAU_HALF_SPREAD = 0.5  # h of the estimation-error study, bps; not specified in the paper
-EXP6_TAU_LAGS = (1e-6, 1e-4, 0.01, 0.05, 0.213, 0.4, 2.0, 12.0)  # lags of the estimation-error table, s
+EXP6_TAU_LAGS = (1e-6, 1e-4, 0.01, 0.05, 0.213, 0.4, 2.0, 12.0)  # lags of the estimation-error table, s; not specified in the paper
 EXP6_SKEW_HALF_SPREAD = 0.5  # h of the inventory-skew study, bps; not specified in the paper
 EXP6_SKEWS = (0.25, 1.0)  # skews delta below and above h, bps; not specified in the paper
-EXP6_SKEW_LAGS = (1e-6, 1e-4, 0.01, 0.4, 12.0)  # lags of the inventory-skew study, s
+EXP6_SKEW_LAGS = (1e-6, 1e-4, 0.01, 0.4, 12.0)  # lags of the inventory-skew study, s; not specified in the paper
 EXP6_VOL_CV = 0.5  # coefficient of variation of the random a of Remark 3 (lognormal); not specified in the paper
 EXP6_VOL_LAG = 0.4  # lag fixing E[a] in the Remark 3 study, s; not specified in the paper
 EXP6_VOL_HALF_SPREADS = (0.0, 0.25, 0.5, 1.0, 2.0)  # h of the Remark 3 study, bps; not specified in the paper

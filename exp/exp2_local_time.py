@@ -12,7 +12,7 @@ from data import generate_synthetic as synthetic
 from src import config, local_time, quote, report
 from src.gaussian import psi
 
-HISTOGRAM_Z = 0.5 / (quote.asset_sigma("ETH") * np.sqrt(0.4))
+HISTOGRAM_Z = config.EXP2_PLOT_HALF_SPREAD / (quote.asset_sigma("ETH") * np.sqrt(config.EXP2_PLOT_LAG))
 
 
 def parameter_grid() -> pd.DataFrame:
@@ -155,7 +155,9 @@ def plot_pathwise(statistics: np.ndarray) -> None:
         axis.set(xlabel="half local time / a", title=title)
         axis.legend()
     axes[0].set_ylabel("value / a")
-    figure.suptitle(f"ETH, L = 0.4 s, h = 0.5 bps (z = {HISTOGRAM_Z:.3f})")
+    figure.suptitle(
+        f"ETH, L = {config.EXP2_PLOT_LAG} s, h = {config.EXP2_PLOT_HALF_SPREAD} bps (z = {HISTOGRAM_Z:.3f})"
+    )
     report.save_figure(figure, "exp2_pathwise")
 
 
