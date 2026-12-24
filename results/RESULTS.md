@@ -328,8 +328,14 @@ implementation reads the paper in a particular way:
 
 ## Not reproduced
 
-- Table 2 and the builder-side ordering results (Propositions 3 and 4): they
-  rest on assumptions about on-chain submission, latency and block-builder
-  conduct, which a price simulation cannot test.
-- The proofs of the paper are not reproduced as proofs; the statements listed
-  above are checked numerically at finite parameter values and grid sizes.
+- Table 2, the ordering of the mechanisms by the information lag of an informed
+  take. It is a qualitative summary; only its AS(L,h) entry is computed here
+  (Table 1).
+- Proposition 3, the maker P&L decomposition (equation (13)). It is an
+  accounting identity for a given record of fills and inventory, for which the
+  paper gives no model or numerical values.
+- Proposition 4, no LVR when the maker's information is newer than the
+  taker's. It rests on assumptions about information sets, submission and
+  block-builder conduct, and the paper gives no numerical example for it.
+- The proofs are not reproduced as proofs: the statements listed above are
+  checked numerically at finite parameter values and grid sizes.
