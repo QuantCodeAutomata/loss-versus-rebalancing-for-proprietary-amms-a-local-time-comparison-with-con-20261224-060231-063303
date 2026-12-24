@@ -1,5 +1,5 @@
 check,value
-max |psi' + Phi_bar|,1.002697925e-11
+max |psi' + Phi_bar|,1.141475803e-11
 max |psi'' - phi|,4.531266362e-09
 max |d/da [a psi(h/a)] - phi(h/a)|,2.010715205e-10
 |psi(0) - 1/sqrt(2 pi)|,0

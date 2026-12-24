@@ -2,5 +2,5 @@ property,max_abs_difference
 "(i) AS(L,0) - sigma sqrt(2L/pi)",4.440892099e-16
 (ii) dAS/dL,1.411115669e-10
 (ii) dAS/dh,1.294849783e-10
-(ii) dAS/dsigma,5.307221329e-11
+(ii) dAS/dsigma,3.577005359e-11
 (iv) probability - 2 Phi_bar(z),0
