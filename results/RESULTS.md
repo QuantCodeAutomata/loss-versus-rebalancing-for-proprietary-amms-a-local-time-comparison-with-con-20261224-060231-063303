@@ -129,8 +129,8 @@ sup_t (`exp3_convergence_orders.csv`). The claim of Proposition 1(d),
 convergence at a fixed t and uniformly on compact intervals, is **reproduced**.
 
 With 50 paths on grids of 10⁴, 10⁵ and 10⁶ steps, the mean sup_t error at
-δ = 0.0125 is 0.0017, 0.0023 and 0.0023. The coarsest grid understates it
-because its occupation band (0.01) is almost as wide as the mesh
+δ = 0.0125 is 0.0017, 0.0023 and 0.0023. On the coarsest grid, where it is lower,
+the occupation band (0.01) is almost as wide as the mesh
 (`exp3_grid_refinement.csv`).
 
 Two-atom quote with h = 0.5 (Proposition 1(b)): the mean of ½(Λ^{K+} + Λ^{K−})
