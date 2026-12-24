@@ -1,0 +1,9 @@
+cfmm_block_s,propamm_lag_s,bound,computed,paper,abs_diff,rounds_to_paper,verdict
+0.4,0.4,low,1.002271265,1,0.002271264855,True,reproduced
+0.4,0.4,high,1.078069751,1.08,0.001930249272,True,reproduced
+0.213,0.213,low,1.114897933,1.12,0.005102067018,False,reproduced
+0.213,0.213,high,1.199214004,1.2,0.0007859959239,True,reproduced
+0.4,0.05,low,4.538517489,4.5,0.03851748895,True,reproduced
+0.4,0.05,high,4.881750669,4.9,0.01824933075,True,reproduced
+0.213,0.05,low,3.311874104,3.3,0.01187410406,True,reproduced
+0.213,0.05,high,3.562340272,3.6,0.03765972845,True,reproduced

@@ -12,7 +12,7 @@ from numpy.typing import NDArray
 from src.gaussian import phi, phi_bar, psi
 
 # Columns of the per-window output of two_atom_windows (standardised units).
-STATISTICS = ("half_lt_plus", "half_lt_minus", "payoff_plus", "payoff_minus", "ito_gain")
+STATISTICS = ("half_lt_plus", "half_lt_minus", "payoff_plus", "payoff_minus", "ito_plus", "ito_minus")
 
 
 def occupation_local_time(path: NDArray[np.float64], level: float, dt: float, width: float) -> float:
@@ -39,12 +39,13 @@ def _window_statistics(
     """Fill ``out`` with STATISTICS of one window for strikes K± = ±z.
 
     The reversible quote of Assumption A3 holds 1{X < K-} - 1{X >= K+}; the Ito
-    sum uses the holdings at the left end of each step.
+    sums int 1{X >= K+} dX and int 1{X < K-} dX use the left end of each step.
     """
     n_steps = path.shape[0] - 1
     occupation_plus = 0.0
     occupation_minus = 0.0
-    ito_gain = 0.0
+    ito_plus = 0.0
+    ito_minus = 0.0
     half = 0.5 * width
     for i in range(n_steps + 1):
         value = path[i]
@@ -55,15 +56,16 @@ def _window_statistics(
             occupation_minus += weight
         if i < n_steps:
             if value >= z:
-                ito_gain -= path[i + 1] - value
-            elif value < -z:
-                ito_gain += path[i + 1] - value
+                ito_plus += path[i + 1] - value
+            if value < -z:
+                ito_minus += path[i + 1] - value
     scale = 0.5 / (n_steps * width)
     out[0] = occupation_plus * scale
     out[1] = occupation_minus * scale
     out[2] = max(path[n_steps] - z, 0.0)
     out[3] = max(-z - path[n_steps], 0.0)
-    out[4] = ito_gain
+    out[4] = ito_plus
+    out[5] = ito_minus
 
 
 @njit(cache=True, parallel=True)
@@ -77,13 +79,15 @@ def two_atom_windows(
     ``bandwidth_steps`` standard deviations of one step of the used grid.
 
     The reversible-quote LVR of Proposition 1(b) is half_lt_plus + half_lt_minus; its
-    portfolio-accounting value R - V(X) is payoff_plus + payoff_minus + ito_gain.
+    portfolio-accounting value R - V(X) is payoff_plus + payoff_minus - ito_plus
+    + ito_minus. Per side, Tanaka's formula gives (1/2) Lambda^{K+} =
+    payoff_plus - ito_plus and (1/2) Lambda^{K-} = payoff_minus + ito_minus.
     """
     n_windows, n_fine = increments.shape
     assert n_fine % stride == 0
     n_steps = n_fine // stride
     width = bandwidth_steps * np.sqrt(1.0 / n_steps)
-    result = np.empty((n_windows, z_levels.shape[0], 5))
+    result = np.empty((n_windows, z_levels.shape[0], 6))
     for window in prange(n_windows):
         path = np.zeros(n_steps + 1)
         value = 0.0

@@ -1,0 +1,12 @@
+quantity,lag_s,computed,paper,abs_diff,rounds_to_paper,verdict
+AS per arrival,0.4,0.216926066,0.217,7.39340429e-05,True,reproduced
+PropAMM per volume,0.4,0.4718069094,0.472,0.0001930905937,True,reproduced
+AS per arrival,0.213,0.09627586814,0.096,0.0002758681398,True,reproduced
+PropAMM per volume,0.213,0.3095097053,0.31,0.0004902947151,True,reproduced
+AS per arrival,0.05,0.003807696668,0.004,0.0001923033321,True,reproduced
+PropAMM per volume,0.05,0.104192285,0.104,0.000192285038,True,reproduced
+"CFMM per volume, xi<<1",0.4,0.4728785079,0.47,0.002878507858,True,reproduced
+"CFMM per volume, g=0",0.4,0.5086407572,0.51,0.001359242785,True,reproduced
+"CFMM per volume, xi<<1",0.213,0.3450717307,0.35,0.00492826934,True,reproduced
+"CFMM per volume, g=0",0.213,0.371168373,0.37,0.001168372975,True,reproduced
+"AS per arrival, L=0.4 over L=0.05",,56.97041673,57,0.02958326854,True,reproduced

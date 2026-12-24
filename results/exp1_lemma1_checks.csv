@@ -1,0 +1,16 @@
+check,value
+max |psi' + Phi_bar|,1.002697925e-11
+max |psi'' - phi|,4.531266362e-09
+max |d/da [a psi(h/a)] - phi(h/a)|,2.010715205e-10
+|psi(0) - 1/sqrt(2 pi)|,0
+|phi(0) - 1/sqrt(2 pi)|,0
+psi(z) z^2 / phi(z) at z=2,0.6290461657
+(ratio - 1) z^2 at z=2,-1.483815337
+psi(z) z^2 / phi(z) at z=5,0.8989869106
+(ratio - 1) z^2 at z=5,-2.525327235
+psi(z) z^2 / phi(z) at z=10,0.9714035283
+(ratio - 1) z^2 at z=10,-2.859647173
+psi(z) z^2 / phi(z) at z=20,0.9925921453
+(ratio - 1) z^2 at z=20,-2.963141878
+psi(z) z^2 / phi(z) at z=30,0.9966850426
+(ratio - 1) z^2 at z=30,-2.983461682

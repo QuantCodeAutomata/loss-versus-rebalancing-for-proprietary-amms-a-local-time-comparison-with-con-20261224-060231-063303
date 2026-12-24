@@ -1,0 +1,5 @@
+error,order_of_mean_error,median_path_order,min_path_order,share_paths_finest_below_coarsest,share_paths_monotone
+sup_error,0.9927343666,0.9904428494,0.6000964388,1,0.59
+error_t0.25,1.012226713,1.001036069,-0.2249056803,0.985,0.13
+error_t0.5,1.033055146,1.087602784,0.1121398788,1,0.155
+error_t1.0,1.006534614,1.006936923,-0.03671049752,0.985,0.14

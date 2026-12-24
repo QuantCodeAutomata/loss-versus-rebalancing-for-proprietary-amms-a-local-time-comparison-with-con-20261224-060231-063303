@@ -1,0 +1,2 @@
+h,paths,mean_half_local_times,se,mean_R_minus_V,expected_AS,rmse_local_time_vs_R_minus_V,correlation
+0.5,200,0.409165,0.01942355526,0.4110995207,0.3955931148,0.02036408781,0.99731147

@@ -1,0 +1,5 @@
+days_per_year,asset,sigma_bps_per_sqrt_s,max_abs_error_a_bps,cells_matching,cells
+365,ETH,1.120965976,0.000347354582,5,5
+365,SOL,1.283368037,0.0003267856458,5,5
+252,ETH,1.349082761,0.7903597718,0,5
+252,SOL,1.544533671,0.9044215846,0,5

@@ -35,9 +35,9 @@ def test_ito_holdings_are_predictable() -> None:
     """A single jump across K+ must not be captured: holdings use the left end of the step."""
     increments = np.array([[1.0, 0.0]])
     result = lt.two_atom_windows(increments, np.array([0.5]), 1, 1.0)
-    assert result[0, 0, 4] == 0.0
+    assert result[0, 0, 4] == 0.0 and result[0, 0, 5] == 0.0
     result = lt.two_atom_windows(np.array([[1.0, 1.0]]), np.array([0.5]), 1, 1.0)
-    assert result[0, 0, 4] == -1.0
+    assert result[0, 0, 4] == 1.0 and result[0, 0, 5] == 0.0
 
 
 def test_two_atom_means_match_psi_and_identity_holds_by_path() -> None:
@@ -47,7 +47,7 @@ def test_two_atom_means_match_psi_and_identity_holds_by_path() -> None:
     for index, z in enumerate(levels):
         local = result[:, index, 0] + result[:, index, 1]
         payoff = result[:, index, 2] + result[:, index, 3]
-        accounting = payoff + result[:, index, 4]
+        accounting = payoff - result[:, index, 4] + result[:, index, 5]
         for sample in (local, payoff, accounting):
             error = 4 * sample.std() / np.sqrt(sample.size) + 0.01
             assert sample.mean() == pytest.approx(2 * float(psi(z)), abs=error)
@@ -60,7 +60,8 @@ def test_pathwise_identity_error_shrinks_with_the_grid() -> None:
     errors = []
     for stride in (200, 20, 1):
         result = lt.two_atom_windows(increments, levels, stride, 1.0)[:, 0]
-        errors.append(np.sqrt(np.mean((result[:, :2].sum(1) - result[:, 2:].sum(1)) ** 2)))
+        accounting = result[:, 2] + result[:, 3] - result[:, 4] + result[:, 5]
+        errors.append(np.sqrt(np.mean((result[:, :2].sum(1) - accounting) ** 2)))
     assert errors[0] > errors[1] > errors[2]
     assert errors[2] < 0.5 * errors[0]
 

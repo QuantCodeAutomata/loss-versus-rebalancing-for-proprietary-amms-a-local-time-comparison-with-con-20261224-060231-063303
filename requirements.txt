@@ -1,5 +1,6 @@
 numpy>=1.26,<3
 scipy>=1.14
 pandas>=2.2
+numba>=0.59
 matplotlib>=3.8
 pytest>=8

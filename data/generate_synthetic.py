@@ -47,3 +47,9 @@ def lognormal_scale(rng: np.random.Generator, mean: float, cv: float, size: int)
     assert mean > 0 and cv > 0
     variance = np.log1p(cv**2)
     return rng.lognormal(np.log(mean) - variance / 2.0, np.sqrt(variance), size)
+
+
+def uniform_mispricing(rng: np.random.Generator, half_width: float, size: int) -> NDArray[np.float64]:
+    """Initial mispricing chi_0 uniform on the no-arbitrage band [-g, g]."""
+    assert half_width >= 0 and size > 0
+    return half_width * (2.0 * rng.random(size) - 1.0)

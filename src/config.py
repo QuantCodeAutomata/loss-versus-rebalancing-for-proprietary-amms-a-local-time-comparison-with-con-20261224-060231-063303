@@ -72,3 +72,4 @@ EXP6_SKEW_LAGS = (1e-6, 1e-4, 0.01, 0.4, 12.0)  # lags of the inventory-skew stu
 EXP6_VOL_CV = 0.5  # coefficient of variation of the random a of Remark 3 (lognormal); not specified in the paper
 EXP6_VOL_LAG = 0.4  # lag fixing E[a] in the Remark 3 study, s; not specified in the paper
 EXP6_VOL_HALF_SPREADS = (0.0, 0.25, 0.5, 1.0, 2.0)  # h of the Remark 3 study, bps; not specified in the paper
+EXP6_VOL_QUADRATURE_NODES = 200  # Gauss-Hermite nodes over the lognormal a; not specified in the paper

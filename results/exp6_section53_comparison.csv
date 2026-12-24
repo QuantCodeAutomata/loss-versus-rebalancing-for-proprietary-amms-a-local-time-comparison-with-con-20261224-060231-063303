@@ -1,0 +1,11 @@
+quantity,lag_s,rho,computed,paper,abs_diff,rounds_to_paper,verdict
+z*(1),,1,0.4363265638,0.4363,2.656379365e-05,True,reproduced
+h* (bps),0.05,1,0.109367702,0.11,0.0006322979836,True,reproduced
+h* (bps),0.05,4,0.04052036134,0.04,0.0005203613385,True,reproduced
+h* (bps),0.05,0.25,0.2159628985,0.22,0.004037101498,True,reproduced
+h* (bps),0.4,1,0.309338575,0.31,0.0006614250458,True,reproduced
+h* (bps),0.4,4,0.1146088891,0.12,0.005391110886,False,reproduced
+h* (bps),0.4,0.25,0.6108353201,0.61,0.0008353200621,True,reproduced
+h* (bps),12,1,1.694317154,1.7,0.005682845911,True,reproduced
+h* (bps),12,4,0.6277387386,0.6,0.02773873858,True,reproduced
+h* (bps),12,0.25,3.345682837,3.3,0.04568283719,True,reproduced
