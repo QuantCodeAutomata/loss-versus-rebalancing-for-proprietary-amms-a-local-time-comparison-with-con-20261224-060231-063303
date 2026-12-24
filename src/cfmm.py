@@ -2,8 +2,10 @@
 
 import numpy as np
 from numba import njit, prange
+from numpy.polynomial.legendre import leggauss
 from numpy.typing import NDArray
 from scipy.special import zeta
+from scipy.stats import norm
 
 # beta = -zeta(1/2)/sqrt(2 pi), equation (4) (scipy.special.zeta).
 BETA = float(-zeta(0.5) / np.sqrt(2.0 * np.pi))
@@ -59,6 +61,32 @@ def run_blocks(chi: NDArray[np.float64], returns: NDArray[np.float64], g: float)
         sums[chain, 3] = count
         sums[chain, 4] = cross
     return sums
+
+
+def stationary_overshoot_ratio(g: float, nodes: int) -> float:
+    """E[d^2] / (2 E[d]) of the block recursion without sampling, for s = 1 and band half-width g.
+
+    Stationary law of chi: the two atoms at -g and g plus a density on (-g, g),
+    discretised by Gauss-Legendre quadrature of the Gaussian transition kernel.
+    """
+    assert g >= 0 and nodes > 0
+    points, weights = leggauss(nodes)
+    states = np.concatenate(([-g], g * points, [g]))
+    kernel = np.empty((states.size, states.size))
+    kernel[:, 0] = norm.cdf(-g - states)
+    kernel[:, 1:-1] = norm.pdf(states[1:-1] - states[:, None]) * g * weights
+    kernel[:, -1] = norm.sf(g - states)
+    kernel /= kernel.sum(axis=1, keepdims=True)
+    system = kernel.T - np.eye(states.size)
+    system[-1] = 1.0
+    target = np.zeros(states.size)
+    target[-1] = 1.0
+    stationary = np.linalg.solve(system, target)
+    mean, square = 0.0, 0.0
+    for distance in (g - states, g + states):
+        mean += stationary @ (norm.pdf(distance) - distance * norm.sf(distance))
+        square += stationary @ ((1 + distance**2) * norm.sf(distance) - distance * norm.pdf(distance))
+    return float(square / (2.0 * mean))
 
 
 def split_of_lvr(sum_d: float, sum_d2: float, g: float) -> tuple[float, float]:

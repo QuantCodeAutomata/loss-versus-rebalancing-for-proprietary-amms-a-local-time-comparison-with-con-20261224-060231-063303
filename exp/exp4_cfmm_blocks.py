@@ -105,6 +105,7 @@ def overshoot_study() -> pd.DataFrame:
             "xi": np.inf if xi == 0 else xi,
             "ratio_over_s": ratio,
             "se_over_s": se,
+            "quadrature_over_s": cfmm.stationary_overshoot_ratio(g, config.EXP4_QUADRATURE_NODES),
             "beta": cfmm.BETA,
             "sqrt_pi_over_8": np.sqrt(np.pi / 8),
             "rel_to_beta": ratio / cfmm.BETA - 1,

@@ -66,3 +66,17 @@ def test_ratio_standard_error_of_constant_ratio_is_zero() -> None:
     assert cfmm.ratio_standard_error(numerator, 2 * numerator) == pytest.approx(0.0, abs=1e-15)
     with pytest.raises(AssertionError):
         cfmm.overshoot_ratio(0.0, 0.0)
+
+
+def test_stationary_overshoot_ratio_has_the_paper_limits() -> None:
+    assert cfmm.stationary_overshoot_ratio(0.0, 100) == pytest.approx(np.sqrt(np.pi / 8), rel=1e-12)
+    assert cfmm.stationary_overshoot_ratio(10.0, 400) == pytest.approx(cfmm.BETA, rel=2e-3)
+
+
+def test_simulated_overshoot_ratio_matches_the_stationary_law() -> None:
+    g = 0.2
+    rng = gs.make_rng(99)
+    chi = gs.uniform_mispricing(rng, g, 200)
+    sums = cfmm.run_blocks(chi, gs.standard_normals(rng, (200, 5_000)), g).sum(axis=0)
+    simulated = cfmm.overshoot_ratio(sums[0], sums[1])
+    assert simulated == pytest.approx(cfmm.stationary_overshoot_ratio(g, 200), rel=5e-3)

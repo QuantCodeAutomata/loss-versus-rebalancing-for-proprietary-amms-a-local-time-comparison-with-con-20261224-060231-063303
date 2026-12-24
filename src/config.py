@@ -49,6 +49,7 @@ EXP4_BLOCKS_PER_CHAIN = 20_000  # measured blocks per chain, count; not specifie
 EXP4_BURN_IN_BLOCKS = 10_000  # discarded initial blocks per chain (about 3 (g/s)^2 at most), count; not specified in the paper
 EXP4_CHUNK_BLOCKS = 500  # blocks generated at once per chain (memory bound), count; not specified in the paper
 EXP4_XI_GRID = (0.0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0)  # xi = s/g of the overshoot study (0 encodes g = 0); not specified in the paper
+EXP4_QUADRATURE_NODES = 1_500  # Gauss-Legendre nodes of the stationary-law check, count; not specified in the paper
 
 # --- Experiment 5: profit per unit of informed volume (Proposition 5, Table 3, Section 5.2) ---
 TABLE3_LAGS = (0.213, 0.4, 2.0, 12.0)  # Delta = L, s; Table 3
