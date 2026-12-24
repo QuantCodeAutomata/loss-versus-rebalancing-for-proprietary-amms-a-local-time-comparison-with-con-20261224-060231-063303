@@ -2,8 +2,7 @@
 
 Paper: Santiago Di Paolo, Agustín Muñoz González and Juan Pablo Pinasco,
 *Loss-Versus-Rebalancing for Proprietary AMMs: A Local-Time Comparison with
-Constant-Function Market Makers*, arXiv:2612.39489v1 (2026),
-<https://arxiv.org/abs/2612.39489>.
+Constant-Function Market Makers*, arXiv:2612.39489v1 (2026).
 
 All quantities are in basis points (bps) of log price or of notional, and time
 is in seconds. All inputs are analytical constants and seeded synthetic data.
@@ -255,7 +254,7 @@ Corollary 1 (`exp6_uniform_arrival.csv`, 20 cells): the closed form
 below 1e-13 and with Monte Carlo (10 million draws) with largest |z| = 1.77.
 At h = 0 the ratio to AS(L,0) is 2/3.
 
-Remark 2 (`exp6_estimation_error.csv`): AS_τ stays above its limit 2τψ(h/τ) at
+Remark 2 (`exp6_estimation_error.csv`): for τ > 0, AS_τ stays above its limit 2τψ(h/τ) at
 every lag. At τ = 0.5 and h = 0.5 bps it falls from 2.649 bps at L = 12 s to
 0.0833 bps at L = 10⁻⁶ s, the limit being 0.0833 bps.
 
