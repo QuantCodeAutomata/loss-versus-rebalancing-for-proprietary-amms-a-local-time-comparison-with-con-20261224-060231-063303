@@ -143,6 +143,8 @@ def plot_results(zero_profit: pd.DataFrame) -> None:
     axes[1].plot(points.rho, points.z_star, "o", label="tabulated")
     axes[1].set(xscale="log", xlabel="rho = lambda_U / lambda_I", ylabel="z*",
                 title="Zero-profit spread in units of sigma sqrt(L)")
+    axes[1].set_xticks(points.rho, [f"{rho:g}" for rho in points.rho])
+    axes[1].tick_params(axis="x", which="minor", bottom=False, labelbottom=False)
     axes[1].legend()
     z = np.linspace(0, 4, 200)
     axes[2].plot(z, uniform_arrival_m(z) / (3 * psi(z)), label="(2/3) M(z) / (2 psi(z))")

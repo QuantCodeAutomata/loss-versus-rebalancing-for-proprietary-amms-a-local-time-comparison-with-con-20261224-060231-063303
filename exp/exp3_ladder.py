@@ -140,6 +140,8 @@ def plot_errors(summary: pd.DataFrame, refinement: pd.DataFrame) -> None:
         axes[1].loglog(part.mesh, part.mean_sup_error, "o-", label=f"{steps:,} steps")
     axes[1].set(xlabel="mesh", title="Time-grid refinement (mean sup error)")
     for axis in axes:
+        axis.set_xticks(config.EXP3_MESHES, [f"{mesh:g}" for mesh in config.EXP3_MESHES])
+        axis.tick_params(axis="x", which="minor", bottom=False, labelbottom=False)
         axis.legend()
     report.save_figure(figure, "exp3_convergence")
 

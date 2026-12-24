@@ -128,7 +128,8 @@ def plot_shares(table: pd.DataFrame) -> None:
                 cells = part[part.outside_regime == outside]
                 axis.plot(cells.block_s, cells.simulated_share_pct, marker, markerfacecolor=face,
                           markeredgecolor=line.get_color(), linestyle="none")
-        axis.set(xscale="log", xlabel="block length (s)", title=f"{asset} (hollow: xi > 1)")
+        axis.plot([], [], "ko", linestyle="none", label="simulation (hollow: xi > 1)")
+        axis.set(xscale="log", xlabel="block length (s)", title=asset)
         axis.legend(fontsize=8)
     axes[0].set_ylabel("arbitrageur share of LVR (%)")
     report.save_figure(figure, "exp4_shares")
